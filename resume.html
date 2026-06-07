@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bandana Sahu - Resume</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            padding: 30px 10px;
+        }
+
+        .resume {
+            width: 794px;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            display: flex;
+            min-height: 1123px;
+        }
+
+        /* LEFT SIDEBAR */
+        .sidebar {
+            width: 260px;
+            background: #6366f1;
+            color: white;
+            padding: 40px 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            flex-shrink: 0;
+        }
+
+        .profile-photo {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 4px solid rgba(255,255,255,0.5);
+            object-fit: cover;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .sidebar-name {
+            text-align: center;
+        }
+
+        .sidebar-name h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .sidebar-name p {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            margin-top: 4px;
+        }
+
+        .sidebar-section h3 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.7;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 0.82rem;
+            line-height: 1.4;
+        }
+
+        .contact-item svg {
+            flex-shrink: 0;
+            margin-top: 2px;
+            opacity: 0.85;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .skill-item {
+            margin-bottom: 10px;
+        }
+
+        .skill-item span {
+            font-size: 0.82rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .skill-bar {
+            height: 5px;
+            background: rgba(255,255,255,0.25);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            height: 100%;
+            background: white;
+            border-radius: 3px;
+        }
+
+        .lang-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            margin-bottom: 8px;
+        }
+
+        .lang-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+        }
+
+        .dot.filled {
+            background: white;
+        }
+
+        /* RIGHT MAIN */
+        .main {
+            flex: 1;
+            padding: 40px 35px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .main-section h2 {
+            font-size: 1rem;
+            color: #6366f1;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 14px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #6366f1;
+        }
+
+        .summary-text {
+            font-size: 0.88rem;
+            color: #4b5563;
+            line-height: 1.7;
+        }
+
+        .edu-item, .exp-item {
+            margin-bottom: 14px;
+        }
+
+        .edu-item:last-child, .exp-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .item-header h4 {
+            font-size: 0.92rem;
+            color: #1f2937;
+            font-weight: 600;
+        }
+
+        .item-header .date-badge {
+            font-size: 0.75rem;
+            background: #e0e7ff;
+            color: #4338ca;
+            padding: 2px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .item-sub {
+            font-size: 0.82rem;
+            color: #6366f1;
+            margin: 3px 0 5px;
+            font-weight: 500;
+        }
+
+        .item-desc {
+            font-size: 0.82rem;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        .item-desc ul {
+            padding-left: 16px;
+        }
+
+        .item-desc ul li {
+            margin-bottom: 3px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .project-box {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 14px;
+        }
+
+        .project-box h4 {
+            font-size: 0.88rem;
+            color: #1f2937;
+            margin-bottom: 5px;
+        }
+
+        .project-box p {
+            font-size: 0.78rem;
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        .project-box .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 7px;
+        }
+
+        .tech-tag {
+            font-size: 0.7rem;
+            background: #e0e7ff;
+            color: #4338ca;
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+
+        /* Print Button */
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #6366f1;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(99,102,241,0.4);
+            z-index: 999;
+        }
+
+        .print-btn:hover {
+            background: #4f46e5;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .resume {
+                box-shadow: none;
+                width: 100%;
+                min-height: auto;
+            }
+            .print-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="resume">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <img src="profile.jpg" alt="Bandana Sahu" class="profile-photo">
+
+        <div class="sidebar-name">
+            <h1>Bandana Sahu</h1>
+            <p>MCA Graduate / Associate Aspirant</p>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Contact</h3>
+            <div class="contact-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+                +91 784*******</a>
+            </div>
+            <div class="contact-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M20 4H4C2.9 4 2 4.9 2 6v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                <a href="mailto:bandanasahupolasara@gmail.com">bandanasahupolasara@gmail.com</a>
+            </div>
+            <div class="contact-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                Berhampur, Odisha, India
+            </div>
+            <div class="contact-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M19 0H5C2.239 0 0 2.239 0 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5V5c0-2.761-2.238-5-5-5zM8 19H5V8h3v11zM6.5 6.732c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zM20 19h-3v-5.604c0-3.368-4-3.113-4 0V19h-3V8h3v1.765c1.396-2.586 7-2.777 7 2.476V19z"/></svg>
+                <a href="https://www.linkedin.com/in/bandanasahu61" target="_blank">linkedin.com/in/bandanasahu61</a>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Skills</h3>
+            <div class="skill-item"><span>Python & Java</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+            <div class="skill-item"><span>SQL (Data Analysis)</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+            <div class="skill-item"><span>Full Stack Development</span><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+            <div class="skill-item"><span>Time Series Analysis</span><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+            <div class="skill-item"><span>MS Office & Linux</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+            <div class="skill-item"><span>Problem Solving</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+            <div class="skill-item"><span>Analytical Thinking</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Languages</h3>
+            <div class="lang-item">
+                <span>English</span>
+                <div class="lang-dots">
+                    <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div>
+                </div>
+            </div>
+            <div class="lang-item">
+                <span>Odia</span>
+                <div class="lang-dots">
+                    <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div>
+                </div>
+            </div>
+            <div class="lang-item">
+                <span>Hindi</span>
+                <div class="lang-dots">
+                    <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div><div class="dot"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <div class="main-section">
+            <h2>Profile Summary</h2>
+            <p class="summary-text">
+                Detail-oriented and analytical MCA graduate with a strong foundation in software development, data analysis, and problem-solving. Skilled in Python, SQL, and full-stack development with hands-on internship experience. Highly motivated to contribute to Risk Consulting roles by leveraging data-driven insights, analytical thinking, and technical expertise to identify risks and support business decisions. Open to Associate - Risk Consulting opportunities in Bengaluru.
+            </p>
+        </div>
+
+        <div class="main-section">
+            <h2>Education</h2>
+            <div class="edu-item">
+                <div class="item-header">
+                    <h4>Master of Computer Applications (MCA)</h4>
+                    <span class="date-badge">2023 – 2025</span>
+                </div>
+                <div class="item-sub">National Institute of Science and Technology, Berhampur</div>
+                <div class="item-desc">Graduated with a CGPA of 7.5. Focused on advanced computational methodologies and systems design.</div>
+            </div>
+            <div class="edu-item">
+                <div class="item-header">
+                    <h4>B.Sc. Zoology</h4>
+                    <span class="date-badge">2020 – 2023</span>
+                </div>
+                <div class="item-sub">Pollishree Mahila Mahavidyalaya</div>
+                <div class="item-desc">Completed undergraduate studies with an aggregate score of 75%.</div>
+            </div>
+            <div class="edu-item">
+                <div class="item-header">
+                    <h4>Class XII (Higher Secondary)</h4>
+                    <span class="date-badge">2020</span>
+                </div>
+                <div class="item-sub">Polosara Science HS School</div>
+                <div class="item-desc">Science Stream (Achieved 46%).</div>
+            </div>
+            <div class="edu-item">
+                <div class="item-header">
+                    <h4>Class X (Matriculation)</h4>
+                    <span class="date-badge">2018</span>
+                </div>
+                <div class="item-sub">Gopinath Swamy High School</div>
+                <div class="item-desc">Completed general high school curriculum (Achieved 64%).</div>
+            </div>
+        </div>
+
+        <div class="main-section">
+            <h2>Experience</h2>
+            <div class="exp-item">
+                <div class="item-header">
+                    <h4>Full Stack Development Intern</h4>
+                    <span class="date-badge">1 Month</span>
+                </div>
+                <div class="item-sub">NIST University, Berhampur</div>
+                <div class="item-desc">
+                    <ul>
+                        <li>Developed and tested responsive web applications using modern frontend and backend technologies.</li>
+                        <li>Worked directly with relational databases and fundamental version control systems.</li>
+                        <li>Collaborated tightly with core team members to successfully deliver project milestones on time.</li>
+                        <li>Significantly improved debugging and problem-solving metrics in real-world infrastructure scenarios.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-section">
+            <h2>Projects</h2>
+            <div class="projects-grid">
+                <div class="project-box">
+                    <h4>Stock Price Prediction</h4>
+                    <p>Built a structured machine learning model utilizing Python and Weka to efficiently forecast stock price trends, adjusting metrics for market volatility constraints.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Weka</span>
+                        <span class="tech-tag">Time Series</span>
+                    </div>
+                </div>
+                <div class="project-box">
+                    <h4>Cloud Computing Impact</h4>
+                    <p>Comprehensive analytical study highlighting cloud architecture scalability frameworks, core data security systems, and modern business decision performance improvements.</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Cloud Infrastructure</span>
+                        <span class="tech-tag">Data Security</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<button class="print-btn" onclick="window.print()">⬇ Save as PDF</button>
+
+</body>
+</html>
